@@ -15,6 +15,7 @@
 !go.mod
 
 !*.txt
+!*.java
 
 !README.md
 !LICENSE
