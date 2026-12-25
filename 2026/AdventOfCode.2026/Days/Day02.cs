@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 
 namespace AdventOfCode.Y2026.Days;
 
@@ -31,6 +32,40 @@ public class Day02 : IDay
 
     public string Part2(string input)
     {
-        return "WIP";
+        var prioritizedInput = Prioritize(input);
+        var distance = 0;
+        foreach (var target in prioritizedInput) {
+            Debug.Assert(Waypoints.Contains(target), $"Invalid waypoint '{target}'");
+
+            char current;
+            do
+            {
+                distance++;
+                current = WaypointAt(distance);
+            } while (current != target);
+        }
+
+        return distance.ToString();
+    }
+
+    /// <summary>
+    /// Prioritize the input to maximize distance travelled
+    /// </summary>
+    public static string Prioritize(string input)
+    {
+        var prioritizedWaypoints = "rvbgyo".ToCharArray();
+
+        var sb = new StringBuilder();
+        foreach (var w in prioritizedWaypoints)
+        {
+            foreach (var i in input)
+            {
+                if (w != i) continue;
+
+                sb.Append(i);
+            }
+        }
+
+        return sb.ToString();
     }
 }
